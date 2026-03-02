@@ -1,0 +1,41 @@
+# AutoDev Configuration
+
+agents:
+  # Primary coding agent (claude-code or opencode)
+  primary: claude-code
+  
+  # Fallback agent if primary fails
+  fallback: opencode
+  
+  # Model to use
+  model: MiniMax-M2.5-highspeed
+  
+  # Claude Code specific settings
+  claude_code:
+    skip_permissions: true
+    permission_mode: acceptEdits
+  
+  # OpenCode specific settings
+  opencode:
+    model: MiniMax-M2.5-highspeed
+
+github:
+  # Token loaded from GITHUB_TOKEN env var
+  token: ${GITHUB_TOKEN}
+
+execution:
+  # Run agents in parallel
+  parallel: true
+  
+  # Maximum concurrent agents
+  max_agents: 4
+  
+  # Timeout per agent (seconds)
+  timeout: 300
+  
+  # Check interval for status (seconds)
+  check_interval: 15
+
+logging:
+  level: INFO
+  file: .autodev/logs/autodev.log
